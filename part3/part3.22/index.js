@@ -121,7 +121,7 @@ app.put('/api/persons/:id', (req, resp, next) => {
       }
       person.name = name
       person.number = number
-      person.save().then((updatedPerson) => {
+      return person.save().then((updatedPerson) => {
         resp.json(updatedPerson)
       })
     })
